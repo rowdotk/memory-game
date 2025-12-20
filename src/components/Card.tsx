@@ -1,24 +1,21 @@
 import { ICard } from "@/types";
-import { Paper, Typography } from "@mui/material";
 
 interface CardProps {
   card: ICard;
   isRevealed: boolean;
+  handleClick: (card: ICard) => void;
 }
 
 export const Card = (props: CardProps) => {
-  const { card, isRevealed } = props;
+  const { card, isRevealed, handleClick } = props;
   return (
-    <Paper
-      sx={{
-        width: 100,
-        height: 100,
-        backgroundColor: "#27C8B4",
-        justifyContent: "center",
-        alignContent: "center",
-      }}
-    >
-      <Typography variant="h4">{isRevealed ? card.image : "❔"}</Typography>
-    </Paper>
+    <button className={`w-24 h-24 m-1 justify-center content-center rounded-lg 
+     ${isRevealed ? "bg-indigo-50 border-blue-200 border-5" : "bg-blue-200"}
+      `}
+      key={card.id}
+      disabled={isRevealed}
+      onClick={() => handleClick(card)}>
+      <div className="text-2xl">{isRevealed ? card.image : "❔"}</div>
+    </button>
   );
 };

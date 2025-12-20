@@ -1,67 +1,58 @@
-import { Box, Button } from "@mui/material";
 import { ICard } from "@/types";
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 import { Card } from "../components/Card";
 
 interface GameBoardProps {
   cards: ICard[];
   setMoveCount: Dispatch<SetStateAction<number>>;
   resetGame: () => void;
+  correctCards: number[];
+  setCorrectCards: Dispatch<SetStateAction<number[]>>;
+  checkPoint: ICard[];
+  setCheckPoint: Dispatch<SetStateAction<ICard[]>>;
 }
 
 export const GameBoard = (props: GameBoardProps) => {
-  const { cards, setMoveCount } = props;
-  const [correctCards, setCorrectCards] = useState<number[]>([]);
-  const [revealedCards, setRevealedCards] = useState<ICard[]>([]);
+  const { cards, setMoveCount, correctCards, setCorrectCards, checkPoint, setCheckPoint } = props;
 
-  const checkResults = async (cards: ICard[]) => {
-    if (cards.length !== 2) return;
-    const isMatch = cards[0].image === cards[1].image;
-    if (isMatch) {
+
+  const checkResults = (cards: ICard[]) => {
+    if (cards.length < 2) return;
+
+    const [card1, card2] = cards;
+
+    if (card1.image === card2.image) {
       setCorrectCards((prev) => {
-        return [...prev, cards[0].id, cards[1].id];
+        return [...prev, card1.id, card2.id];
       });
     }
-    setTimeout(() => setRevealedCards([]), isMatch ? 0 : 1000);
+
+    setTimeout(() => {
+      setCheckPoint((prev) => prev.filter((card) => ![card1.id, card2.id].includes(card.id))) // have to remove with id instead of slice(2) because slicing is unreliable with rapid clicks, causing state update issues
+    }, 1000);
   };
 
   const handleClick = async (card: ICard) => {
-    if (revealedCards.length >= 2) {
-      return;
-    }
     setMoveCount((prev) => (prev += 1));
-    const newRevealedCards = [...revealedCards, card];
-    setRevealedCards(newRevealedCards);
+    const checkPointCards = [...checkPoint, card];
+    setCheckPoint(checkPointCards);
 
-    if (newRevealedCards.length === 2) {
-      checkResults(newRevealedCards);
+    if (checkPointCards.length >= 2) {
+      checkResults(checkPointCards);
     }
   };
 
   return (
-    <Box
-      display={"grid"}
-      gridTemplateColumns={"repeat(4, 1fr)"}
-      columnGap={0}
-      rowGap={2}
-    >
-      {cards.map((card) => {
-        const isRevealed = [
-          ...correctCards,
-          ...revealedCards.map((card) => card.id),
-        ].includes(card.id);
-
-        return (
-          <Button
-            key={card.id}
-            onClick={() => {
-              handleClick(card);
-            }}
-          >
-            <Card card={card} isRevealed={isRevealed} />
-          </Button>
-        );
-      })}
-    </Box>
+    <div className="flex justify-center">
+      <div className="inline-grid grid-cols-4">
+        {cards.map((card) => {
+          const isRevealed = [
+            ...correctCards,
+            ...checkPoint.map((card) => card.id),
+          ].includes(card.id);
+          return <Card card={card} isRevealed={isRevealed} handleClick={handleClick} />
+        })}
+      </div>
+    </div>
   );
 };
