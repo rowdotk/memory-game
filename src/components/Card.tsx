@@ -19,8 +19,7 @@ export const Card = (props: CardProps) => {
     <button className={`w-24 h-24 m-1 justify-center content-center rounded-lg cursor-pointer
      ${getCardAttributes(isCorrect, isRevealed)}
       `}
-      key={card.id}
-      disabled={isRevealed}
+      disabled={isRevealed || isCorrect}
       onClick={() => handleClick(card)}>
       <div className="text-2xl">{(isRevealed || isCorrect) ? card.image : "❔"}</div>
     </button>

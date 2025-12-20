@@ -50,7 +50,7 @@ export const GameBoard = (props: GameBoardProps) => {
         {cards.map((card) => {
           const isCorrect = correctCards.includes(card.id);
           const isRevealed = !!checkPoint.find((c) => c.id === card.id)
-          return <Card card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
+          return <Card key={card.id} card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
         })}
       </div>
     </div>
