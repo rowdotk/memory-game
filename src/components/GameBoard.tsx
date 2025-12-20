@@ -48,11 +48,9 @@ export const GameBoard = (props: GameBoardProps) => {
     <div className="m-10">
       <div className="inline-grid grid-cols-4">
         {cards.map((card) => {
-          const isRevealed = [
-            ...correctCards,
-            ...checkPoint.map((card) => card.id),
-          ].includes(card.id);
-          return <Card card={card} isRevealed={isRevealed} handleClick={handleClick} />
+          const isCorrect = correctCards.includes(card.id);
+          const isRevealed = !!checkPoint.find((c) => c.id === card.id)
+          return <Card card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
         })}
       </div>
     </div>
