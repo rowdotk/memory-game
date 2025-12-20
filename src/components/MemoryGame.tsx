@@ -1,39 +1,54 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GameBoard } from "./GameBoard";
 import { INITIAL_CARDS } from "@/constants/InitialCards";
 import { ICard } from "@/types";
 import { StatCard } from "./StatCard";
+import { SuccessModal } from "./SuccessModal";
+import { shuffle } from "lodash";
 
 
 
 // success message
-// timer
 // pairing bug
+
 const MemoryGame = () => {
-  const [cards, setCards] = useState<ICard[]>(INITIAL_CARDS);
+  const [cards, setCards] = useState<ICard[]>(shuffle(INITIAL_CARDS));
   const [moveCount, setMoveCount] = useState(0);
   const [correctCards, setCorrectCards] = useState<number[]>([]);
   const [checkPoint, setCheckPoint] = useState<ICard[]>([]);
+  const [timeLapsed, setTimeLapsed] = useState<number>(0);
 
   const resetGame = () => {
-    setCards(INITIAL_CARDS);
+    setCards(shuffle(INITIAL_CARDS));
     setMoveCount(0);
     setCorrectCards([]);
     setCheckPoint([]);
+    setTimeLapsed(0)
   };
 
-  console.log('---correctCards', correctCards);
+  useEffect(() => {
+    if (moveCount === 0) return
+    const intervalId = setInterval(() => {
+      setTimeLapsed(prev => prev + 1);
+    }, 1000)
+    return () => clearInterval(intervalId);
+  }, [checkPoint]);
+
+  const minuteLapsed = Math.floor(timeLapsed / 60).toString().padStart(2, '0');
+  const secondLapsed = (timeLapsed % 60).toString().padStart(2, '0');
+  const isGameWon = correctCards.length === 16;
 
   return (
     <div className="flex flex-col items-center">
       <div className="flex items-center gap-4">
         <StatCard statEmoji="👆" statName="MOVES" statValue={moveCount.toString()} />
-        <StatCard statEmoji="⏰" statName="TIME" statValue={'00:00'} />
+        <StatCard statEmoji="⏰" statName="TIME" statValue={`${minuteLapsed}:${secondLapsed}`} />
         <StatCard statEmoji="🎯" statName="PAIRS" statValue={(correctCards.length / 2).toString() + "/8"} />
       </div>
       <GameBoard
         cards={cards}
+        moveCount={moveCount}
         setMoveCount={setMoveCount}
         resetGame={resetGame}
         correctCards={correctCards}
@@ -50,6 +65,7 @@ const MemoryGame = () => {
           ⚡ New Game
         </button>
       </div>
+      {/* <SuccessModal moveCount={moveCount} timeLapsed={timeLapsed} /> */}
     </div>
   );
 };

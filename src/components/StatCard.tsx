@@ -1,5 +1,3 @@
-import { ICard } from "@/types";
-
 interface StatCardProps {
   statEmoji: string;
   statName: string;

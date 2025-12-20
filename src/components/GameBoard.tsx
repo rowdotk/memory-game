@@ -4,16 +4,18 @@ import { Card } from "../components/Card";
 
 interface GameBoardProps {
   cards: ICard[];
+  moveCount: number;
   setMoveCount: Dispatch<SetStateAction<number>>;
   resetGame: () => void;
   correctCards: number[];
   setCorrectCards: Dispatch<SetStateAction<number[]>>;
   checkPoint: ICard[];
   setCheckPoint: Dispatch<SetStateAction<ICard[]>>;
+
 }
 
 export const GameBoard = (props: GameBoardProps) => {
-  const { cards, setMoveCount, correctCards, setCorrectCards, checkPoint, setCheckPoint } = props;
+  const { cards, moveCount, setMoveCount, correctCards, setCorrectCards, checkPoint, setCheckPoint } = props;
 
 
   const checkResults = (cards: ICard[]) => {
@@ -33,11 +35,11 @@ export const GameBoard = (props: GameBoardProps) => {
   };
 
   const handleClick = async (card: ICard) => {
-    setMoveCount((prev) => (prev += 1));
     const checkPointCards = [...checkPoint, card];
     setCheckPoint(checkPointCards);
 
     if (checkPointCards.length >= 2) {
+      setMoveCount((prev) => (prev += 1));
       checkResults(checkPointCards);
     }
   };
