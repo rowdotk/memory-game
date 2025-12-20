@@ -43,7 +43,7 @@ export const GameBoard = (props: GameBoardProps) => {
   };
 
   return (
-    <div className="flex justify-center">
+    <div className="m-10">
       <div className="inline-grid grid-cols-4">
         {cards.map((card) => {
           const isRevealed = [
