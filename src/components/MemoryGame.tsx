@@ -19,7 +19,7 @@ const MemoryGame = () => {
     .toString()
     .padStart(2, '0')}:${(secondLapsed % 60).toString().padStart(2, '0')}`;
 
-  const resetTimer = () => {
+  const stopTimer = () => {
     if (timerIntervalRef.current) {
       clearInterval(timerIntervalRef.current);
       timerIntervalRef.current = null;
@@ -31,23 +31,25 @@ const MemoryGame = () => {
     setMoveCount(0);
     setCorrectCards([]);
     setCheckpoint([]);
+    stopTimer();
     setTimeLapsed(0);
-    resetTimer();
   };
 
   useEffect(() => {
+    if (isGameComplete) {
+      stopTimer();
+      return;
+    }
     if (checkpoint.length === 1 && timerIntervalRef.current === null) {
       timerIntervalRef.current = setInterval(() => {
         setTimeLapsed((prev) => prev + 1);
       }, 1000);
     }
-  }, [checkpoint.length]);
+  }, [checkpoint.length, isGameComplete]);
 
   useEffect(() => {
-    if (isGameComplete) {
-      resetTimer();
-    }
-  }, [isGameComplete]);
+    return () => stopTimer();
+  }, []);
 
   return (
     <div className="flex flex-col items-center">
@@ -71,7 +73,7 @@ const MemoryGame = () => {
       />
       <button
         onClick={resetGame}
-        className=" px-4 py-2 bg-red-200 text-white padding-1 border-none rounded cursor-pointer font-medium"
+        className="px-4 py-2 bg-red-200 text-white border-0 rounded cursor-pointer font-medium"
       >
         ⚡ NEW GAME
       </button>
