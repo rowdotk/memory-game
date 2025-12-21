@@ -1,4 +1,4 @@
-# Memory Game 🧠
+# 🧠 Memory Game
 
 ## Setup
 Execute the following command in the root folder: `npm run dev`
