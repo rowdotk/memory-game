@@ -10,11 +10,11 @@ import { shuffle } from 'lodash';
 const MemoryGame = () => {
   const [cards, setCards] = useState<ICard[]>(() => shuffle(INITIAL_CARDS));
   const [moveCount, setMoveCount] = useState(0);
-  const [correctCards, setCorrectCards] = useState<number[]>([]);
+  const [correctStack, setCorrectStack] = useState<number[]>([]);
   const [checkpoint, setCheckpoint] = useState<ICard[]>([]);
   const [secondLapsed, setSecondLapsed] = useState<number>(0);
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const isGameComplete = correctCards.length === INITIAL_CARDS.length;
+  const isGameComplete = correctStack.length === INITIAL_CARDS.length;
   const timeLapsed = `${Math.floor(secondLapsed / 60)
     .toString()
     .padStart(2, '0')}:${(secondLapsed % 60).toString().padStart(2, '0')}`;
@@ -29,7 +29,7 @@ const MemoryGame = () => {
   const resetGame = () => {
     setCards(shuffle(INITIAL_CARDS));
     setMoveCount(0);
-    setCorrectCards([]);
+    setCorrectStack([]);
     setCheckpoint([]);
     stopTimer();
     setSecondLapsed(0);
@@ -59,15 +59,15 @@ const MemoryGame = () => {
         <StatCard
           statEmoji="🎯"
           statName="MATCHES"
-          statValue={`${correctCards.length / 2}/${INITIAL_CARDS.length / 2}`}
+          statValue={`${correctStack.length / 2}/${INITIAL_CARDS.length / 2}`}
         />
       </div>
       <GameBoard
         cards={cards}
         setMoveCount={setMoveCount}
         resetGame={resetGame}
-        correctCards={correctCards}
-        setCorrectCards={setCorrectCards}
+        correctStack={correctStack}
+        setCorrectStack={setCorrectStack}
         checkpoint={checkpoint}
         setCheckpoint={setCheckpoint}
       />

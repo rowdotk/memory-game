@@ -6,21 +6,21 @@ interface GameBoardProps {
   cards: ICard[];
   setMoveCount: Dispatch<SetStateAction<number>>;
   resetGame: () => void;
-  correctCards: number[];
-  setCorrectCards: Dispatch<SetStateAction<number[]>>;
+  correctStack: number[];
+  setCorrectStack: Dispatch<SetStateAction<number[]>>;
   checkpoint: ICard[];
   setCheckpoint: Dispatch<SetStateAction<ICard[]>>;
 }
 
 export const GameBoard = (props: GameBoardProps) => {
-  const { cards, setMoveCount, correctCards, setCorrectCards, checkpoint, setCheckpoint } = props;
+  const { cards, setMoveCount, correctStack, setCorrectStack, checkpoint, setCheckpoint } = props;
   const [incorrectStack, setIncorrectStack] = useState<number[]>([]);
 
   const checkResults = (cards: ICard[]) => {
     if (cards.length < 2) return;
     const [card1, card2] = cards;
     if (card1.image === card2.image) {
-      setCorrectCards((prev) => {
+      setCorrectStack((prev) => {
         return [...prev, card1.id, card2.id];
       });
     } else {
@@ -51,7 +51,7 @@ export const GameBoard = (props: GameBoardProps) => {
     <div className="m-6">
       <div className="inline-grid grid-cols-4">
         {cards.map((card) => {
-          const isCorrect = correctCards.includes(card.id);
+          const isCorrect = correctStack.includes(card.id);
           const isRevealed = !!checkpoint.find((c) => c.id === card.id) || incorrectStack.includes(card.id);
           return (
             <Card key={card.id} card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
