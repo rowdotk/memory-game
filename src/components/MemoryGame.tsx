@@ -52,7 +52,7 @@ const MemoryGame = () => {
       <div className="flex items-center gap-4 mt-10">
         <StatCard statEmoji="👆" statName="MOVES" statValue={moveCount.toString()} />
         <StatCard statEmoji="⏰" statName="TIME" statValue={timeLapsed} />
-        <StatCard statEmoji="🎯" statName="PAIRS" statValue={`${correctCards.length / 2}/${INITIAL_CARDS.length / 2}`} />
+        <StatCard statEmoji="🎯" statName="MATCHES" statValue={`${correctCards.length / 2}/${INITIAL_CARDS.length / 2}`} />
       </div>
       <GameBoard
         cards={cards}
