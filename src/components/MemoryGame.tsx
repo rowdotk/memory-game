@@ -12,7 +12,7 @@ const MemoryGame = () => {
   const [moveCount, setMoveCount] = useState(0);
   const [correctCards, setCorrectCards] = useState<number[]>([]);
   const [checkpoint, setCheckpoint] = useState<ICard[]>([]);
-  const [secondLapsed, setTimeLapsed] = useState<number>(0);
+  const [secondLapsed, setSecondLapsed] = useState<number>(0);
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const isGameComplete = correctCards.length === INITIAL_CARDS.length;
   const timeLapsed = `${Math.floor(secondLapsed / 60)
@@ -32,7 +32,7 @@ const MemoryGame = () => {
     setCorrectCards([]);
     setCheckpoint([]);
     stopTimer();
-    setTimeLapsed(0);
+    setSecondLapsed(0);
   };
 
   useEffect(() => {
@@ -42,7 +42,7 @@ const MemoryGame = () => {
     }
     if (checkpoint.length === 1 && timerIntervalRef.current === null) {
       timerIntervalRef.current = setInterval(() => {
-        setTimeLapsed((prev) => prev + 1);
+        setSecondLapsed((prev) => prev + 1);
       }, 1000);
     }
   }, [checkpoint.length, isGameComplete]);
