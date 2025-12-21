@@ -1,6 +1,6 @@
-import { ICard } from "@/types";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Card } from "../components/Card";
+import { ICard } from '@/types';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { Card } from '../components/Card';
 
 interface GameBoardProps {
   cards: ICard[];
@@ -23,11 +23,10 @@ export const GameBoard = (props: GameBoardProps) => {
       setCorrectCards((prev) => {
         return [...prev, card1.id, card2.id];
       });
-    }
-    else {
+    } else {
       setIncorrectStack((prev) => [...prev, card1.id, card2.id]);
     }
-    setCheckpoint((prev) => prev.slice(2))
+    setCheckpoint((prev) => prev.slice(2));
   };
 
   const handleClick = async (card: ICard) => {
@@ -35,7 +34,7 @@ export const GameBoard = (props: GameBoardProps) => {
     setCheckpoint(checkPointCards);
 
     if (checkPointCards.length >= 2) {
-      setMoveCount((prev) => (prev + 1));
+      setMoveCount((prev) => prev + 1);
       checkResults(checkPointCards);
     }
   };
@@ -53,8 +52,10 @@ export const GameBoard = (props: GameBoardProps) => {
       <div className="inline-grid grid-cols-4">
         {cards.map((card) => {
           const isCorrect = correctCards.includes(card.id);
-          const isRevealed = !!checkpoint.find((c) => c.id === card.id) || incorrectStack.includes(card.id)
-          return <Card key={card.id} card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
+          const isRevealed = !!checkpoint.find((c) => c.id === card.id) || incorrectStack.includes(card.id);
+          return (
+            <Card key={card.id} card={card} isRevealed={isRevealed} isCorrect={isCorrect} handleClick={handleClick} />
+          );
         })}
       </div>
     </div>
