@@ -15,5 +15,6 @@ The game uses three separate states to manage card interactions: `checkpoint`, `
 This allows players to click rapidly without blocking input, while preventing race conditions between card evaluation and flip-back animations.
 
 ## Demo
-https://github.com/user-attachments/assets/355500b1-ad22-478e-8ced-692a6d2bac0a
+https://github.com/user-attachments/assets/f80f0cb6-3b1e-456a-b7fe-d6c703ef678f
+
 
