@@ -69,14 +69,12 @@ const MemoryGame = () => {
         checkpoint={checkpoint}
         setCheckpoint={setCheckpoint}
       />
-      <div className="justify-center">
-        <button
-          onClick={resetGame}
-          className=" px-4 py-2 bg-red-200 text-white padding-1 border-none rounded cursor-pointer font-medium"
-        >
-          ⚡ NEW GAME
-        </button>
-      </div>
+      <button
+        onClick={resetGame}
+        className=" px-4 py-2 bg-red-200 text-white padding-1 border-none rounded cursor-pointer font-medium"
+      >
+        ⚡ NEW GAME
+      </button>
       {isGameComplete && <SuccessModal moveCount={moveCount} timeLapsed={timeLapsed} resetGame={resetGame} />}
     </div>
   );
