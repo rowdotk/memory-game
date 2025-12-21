@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GameBoard } from "./GameBoard";
 import { INITIAL_CARDS } from "@/constants/InitialCards";
 import { ICard } from "@/types";
@@ -7,34 +7,40 @@ import { StatCard } from "./StatCard";
 import { SuccessModal } from "./SuccessModal";
 import { shuffle } from "lodash";
 
-
-
-
-// pairing bug
-// time start
-
 const MemoryGame = () => {
   const [cards, setCards] = useState<ICard[]>(shuffle(INITIAL_CARDS));
   const [moveCount, setMoveCount] = useState(0);
   const [correctCards, setCorrectCards] = useState<number[]>([]);
   const [checkpoint, setCheckpoint] = useState<ICard[]>([]);
   const [secondLapsed, setTimeLapsed] = useState<number>(0);
+  const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const isGameComplete = correctCards.length === INITIAL_CARDS.length;
 
   const resetGame = () => {
     setCards(shuffle(INITIAL_CARDS));
     setMoveCount(0);
     setCorrectCards([]);
     setCheckpoint([]);
-    setTimeLapsed(0)
+    setTimeLapsed(0);
+    if (timerIntervalRef.current) {
+      clearInterval(timerIntervalRef.current);
+      timerIntervalRef.current = null;
+    }
   };
 
-  // useEffect(() => {
-  //   if (moveCount === 0) return
-  //   const intervalId = setInterval(() => {
-  //     setTimeLapsed(prev => prev + 1);
-  //   }, 1000)
-  //   return () => clearInterval(intervalId);
-  // }, [moveCount]);
+  useEffect(() => {
+    if (checkpoint.length === 1 && timerIntervalRef.current === null) {
+      timerIntervalRef.current = setInterval(() => {
+        setTimeLapsed(prev => prev + 1);
+      }, 1000);
+    }
+  }, [checkpoint.length]);
+
+  useEffect(() => {
+    if (isGameComplete && timerIntervalRef.current) {
+      clearInterval(timerIntervalRef.current);
+    }
+  }, [isGameComplete]);
 
   const timeLapsed = `${Math.floor(secondLapsed / 60).toString().padStart(2, '0')}:${(secondLapsed % 60).toString().padStart(2, '0')}`;
   const isGameWon = correctCards.length >= 16;
