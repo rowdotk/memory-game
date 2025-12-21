@@ -34,18 +34,19 @@ export const GameBoard = (props: GameBoardProps) => {
     const checkPointCards = [...checkpoint, card];
     setCheckpoint(checkPointCards);
 
-    if (checkPointCards.length % 2 === 0) {
-      setMoveCount((prev) => (prev += 1));
+    if (checkPointCards.length >= 2) {
+      setMoveCount((prev) => (prev + 1));
       checkResults(checkPointCards);
     }
   };
 
   useEffect(() => {
-    const intervalId = setInterval(() => {
-      setIncorrectStack((prev) => prev.slice(2))
-    }, 500)
-    return () => clearInterval(intervalId)
-  }, [incorrectStack])
+    if (incorrectStack.length === 0) return;
+    const id = setTimeout(() => {
+      setIncorrectStack((prev) => prev.slice(2));
+    }, 500);
+    return () => clearTimeout(id);
+  }, [incorrectStack]);
 
   return (
     <div className="m-6">
