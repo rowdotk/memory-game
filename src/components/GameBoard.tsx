@@ -18,6 +18,7 @@ export const GameBoard = (props: GameBoardProps) => {
 
   const checkResults = (cards: ICard[]) => {
     if (cards.length < 2) return;
+
     const [card1, card2] = cards;
     if (card1.image === card2.image) {
       setCorrectStack((prev) => {
@@ -26,6 +27,7 @@ export const GameBoard = (props: GameBoardProps) => {
     } else {
       setIncorrectStack((prev) => [...prev, card1.id, card2.id]);
     }
+
     setCheckpoint((prev) => prev.slice(2));
   };
 
@@ -41,9 +43,11 @@ export const GameBoard = (props: GameBoardProps) => {
 
   useEffect(() => {
     if (incorrectStack.length === 0) return;
+
     const id = setTimeout(() => {
       setIncorrectStack((prev) => prev.slice(2));
     }, 500);
+
     return () => clearTimeout(id);
   }, [incorrectStack]);
 

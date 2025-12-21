@@ -27,10 +27,8 @@ export const SuccessModal = (props: SuccessModalProps) => {
             </div>
           </div>
           <button
-            onClick={() => {
-              resetGame();
-            }}
             className="w-full px-6 py-3 bg-purple-300 text-white font-semibold rounded-lg cursor-pointer hover:bg-purple-400 transition-colors"
+            onClick={resetGame}
           >
             Play Again
           </button>
